@@ -1,1 +1,6 @@
-Welcome to the session-stream wiki!
+Technical documentation for this plugin.
+
+[[File Structure]]
+[[Modules]]
+[[Hooks]]
+[[Future Improvements]]
