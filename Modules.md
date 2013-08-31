@@ -34,17 +34,28 @@ When creating a module there are several parameters that need to be passed to th
 ### Media
 This module is essential to the functioning of this plugin. Every other plugin except the Toolbar is directly dependent on it.
 
-### Slideshow
+On the backend the user can specify a url for any of PopcornJS's currently supported media types; YouTube, Vimeo, and Soundcloud. The media will then be instantiated with Popcorn's API and rendered in the module's space. This module's front end javascript class provides access to the popcorn instance for other modules, as well as some utility functions for controlling the playback.
 
+### Slideshow
+This module will create slides that are synchronized with the Media module. As a user pans to various parts of the media or plays it, the slides will appear and disappear in sync.
+
+Slides can be created from scratch with html and shortcodes, or an image can be uploaded using Wordpress's Media Gallery. The slides are then kept in sync with the Media using PopcornJS's footnote built-in plugin.
+
+When configuring the Slides you must specify a start time for each slide, only one slide can be displayed at a time, and the previous slide will be shown until the next slide is ready.
 
 ### Pulse CPT
+Currently this is probably the most complicated of any of the modules. It is created by integrating with the Pulse CPT Wordpress plugin, which can be found here, https://github.com/ubc/pulse-cpt.
 
+Rather than rendering the entire pulse widget, Session just takes the pulse form (for posting pulses), and then use's Pulse's dotjs templates to create the html for each pulse. The pulses are then synchronized with the media module using a simple custom PopcornJS plugin, based on the footnote plugin.
+
+We also use Pulse's _pulse_data_ hook to modify some of the pulse's data for out purposes.
+
+This module also draws information from the Bookmark module to display markers at each bookmark in the pulse timeline.
 
 ### Bookmarks
-
+With this module the administrator can tag specific times in the source media and 
 
 ### Questions
 
 
 ### Toolbar
-
