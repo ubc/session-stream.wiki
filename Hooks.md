@@ -1,6 +1,6 @@
 The plugin provides the following hooks.
 
-* **scct_localize_admin** _(filter)_ 
-* **scct_localize_view** _(filter)_ 
-* **scct_classes** _(filter)_ 
-* **scct_print_view** _(action)_ 
+* **scct_localize_admin** _(filter)_ This hook passes an array through the filter, whatever the result will be used to localize _js\admin.js_ and stored in that class so that it can be used by other javascript classes on the backend.
+* **scct_localize_view** _(filter)_ This hook passes an array through the filter, whatever the result will be used to localize _js\view.js_ and stored in that class so that it can be used by other javascript classes on the front end. All localized data for javascript should be stored either using this hook or _scct_localise_admin_ (as appropriate), so that it is easily and centrally accessible by all modules, and data is not duplicated.
+* **scct_classes** _(filter)_ Passes through an array of strings, which are later combined to be placed on the _.session-cct_ div. This hook is used to add the initial state to _.session-cct_ specifically all the _.module-*_ classes.
+* **scct_print_view** _(action)_ This hook is used to render everything that should appear on the Session front end view. _lib/class.session_cct_module.php_ hooks into this to render each module.
