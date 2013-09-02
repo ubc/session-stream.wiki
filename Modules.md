@@ -50,12 +50,13 @@ Rather than rendering the entire pulse widget, Session just takes the pulse form
 
 We also use Pulse's _pulse_data_ hook to modify some of the pulse's data for out purposes.
 
-This module also draws information from the Bookmark module to display markers at each bookmark in the pulse timeline.
+This module can also draw information from the Bookmark module to display markers at each bookmark in the pulse timeline.
 
 ### Bookmarks
-With this module the administrator can tag specific times in the source media and 
+With this module the administrator can tag specific times in the Media module. The Bookmarks module will then display a list of these bookmarks that when clicked will skip the media to the appropriate time.
 
 ### Questions
-
+Allows the author to display multiple choice questions at specified times throughout the media. The questions can be given an arbitrary number of answers, of which multiple may be correct. You can also require the used to answer, answer correctly, or just let them skip the questions.
 
 ### Toolbar
+This toolbar appears along the right-hand side of the page, it is used to control which modules are visible, and change classes to make use of CSS which has been defined in _css/layout-desktop.css_. It also provides an Exit button that will take the user back to whatever page they were viewing before entering the Session.
