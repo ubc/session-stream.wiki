@@ -66,22 +66,33 @@ Right now all the admin css is aggregated in _css/admin.js_, however there is mo
 ### Add settings to the Settings page.
 Right now the Session -> Settings page has no actual settings on it, it just shows integration status for Pulse CPT. This could be expanded to show integration for Evaluate and Stream (via Pulse), and in the future some actual settings could be added to this page. There is some example code for adding such settings in _lib/class.session_cct_settings.php_. It's commented out right now.
 ### Replace the removal of the Pulse CPT metabox with a custom post type support flag thing.
+So when you register a custom post type, like we do in _lib/class.session_cct.php_ you can specify which metaboxes it supports. Right now the Pulse CPT metabox is inserted manually by the Pulse CPT plugin, but there must be a way to make it act like a core metabox, so that we can just turn it off for Session CCT, instead of manually removing it.
 ### Fix the ordering of metaboxes
+The order of the metaboxes on the admin page isn't very good right now. Unfortunately wordpress only offers 4 settings for priority 'high', 'core', 'default', or 'low' I think, so it gets a little tricky to order these metaboxes in the way we want. But it should be looked at in more depth. I think the ideal order is, Media -> Slideshow -> Bookmarks -> Pulse (aka Comments) -> Questions. And if we could move "Excerpt", "Categories", and "Tags" into the sidebar, that would be great.
 ### Allow the admin to make some modules collapsed/hidden by default.
+We should allow the admin to make modules collapsed by default, this would be a simple addition to each module's metabox, and then a check in _lib/class.session_cct_module.php_ to make it not add the `.module-*` class to the `.session-cct` element if the module is set to hidden.
 
 ## View
 ### Support for theme-defined templates.
+Right now _lib/class.session_cct_view.php_ will detect when a single Session is to be shown, and if so replace the page template with the file we created in _view/session.php_. This should be changed so that somehow we detect if the theme has defined a specific template or defined support for Session CCT, in which case we let it use theirs.
 ### Fix the page title.
+Right now the title of the page will always just be the URL, this is because we are using the `wp_head()` function for our header in _view/session.php_, and apparently wp_head does not define a <title> tag. Should look at a theme and see where they define their <title> tag, maybe we can emulate that in _view/session.php_
 ### Rework Layout
-Make sidebar resizable
-Make it so that all modules can be slotted into the sidebar. And make them collapsible.
+The layout could use a major overhaul. Novak suggested a way of doing it which I quite like which basically splits the video into a sidebar and a main area. Only one module would be in the main area at a time, either the Slideshow or the Media. Then flip button could be used to rotate which module is in the main view, and all visible modules which are not in the main area would be slotted into the sidebar in a vertical column. Optionally you could also
+* Make sidebar resizable
+* Make it so that modules can be collapsed while in the sidebar, just like how the mobile view works.
+* Give some of the modules scrollbars to better fit the ones that can't use scrollbars (like slideshow and media).
 ### Use nonces
+Right now the code uses no nonces (except those defined by Pulse CPT). There are probably several places where we should use them. One such place is when registering an answer to a question.
 
 ## New Modules
 ### Comment Ticker Module
+Instead of a list of comments, we could have a module that just displays the most significant comments, one at a time for a couple seconds. The reason for having a module like this is because it is space efficient.
 ### Timeline Module
-TimelineJS
+Using TimelineJS we could create a timeline that shows basically a chart of all activity as it relates to the time line. So basically a horizontal rectangle with little icons or vertical lines arrayed along it, the icons would indicate where comments, questions, slides, and bookmarks fall on the timeline so that you can get an overview, and perhaps skip to the next slide or to where there is the most discussion.
 ### Controls Module
+Right now if you hide the Media module, you can no longer control the timeline of the presentation. PopcornJS supports the use of custom controls. If we created such a module we could have it display fixed at the bottom of the screen instead of tied to any one module. (Potentially this could be combined with the Timeline module idea)
 
 ## Misc
 ### Test that Tags, Categories, and Excerpt actually work properly.
+I enabled these features for Session CCT when registering the custom content type, but I never got time to actually test if they work as intended.
